@@ -2,52 +2,51 @@
 
 # Original code:
 
-#def calculate(a, op, b):
-#	if op == "+":
-#		return a+b
-#	elif op == "-":
-#		return a-b
-#	elif op == "*":
-#		return a*b
-#	elif op == "/":
-#		return a/b
+# def calculate(a, op, b):
+# 	if op == "+":
+# 		return a+b
+# 	elif op == "-":
+# 		return a-b
+# 	elif op == "*":
+# 		return a*b
+# 	elif op == "/":
+# 		return a/b
 #   elif op == "%":
 #       return a % b
 #   elif op == "**":
 #       return a ** b
 
-#else:
-#		raise ValueError(f"Unknown operator: {op} ")
+# else:
+# 		raise ValueError(f"Unknown operator: {op} ")
 
 
 # adding modulo, power operators, and exponents
 
 from datetime import datetime
-import math
 
 OPERATIONS = {
-        "+": lambda a, b: a + b,
-        "-": lambda a, b: a - b,
-        "*": lambda a, b: a * b,
-        "/": lambda a, b: a / b,
-        "%": lambda a, b: a % b,
-        "^": lambda a, b: a ** b,
-        "**": lambda a, b: a ** b,
+    "+": lambda a, b: a + b,
+    "-": lambda a, b: a - b,
+    "*": lambda a, b: a * b,
+    "/": lambda a, b: a / b,
+    "%": lambda a, b: a % b,
+    "^": lambda a, b: a**b,
+    "**": lambda a, b: a**b,
 }
 
+
 def calculate(a, op, b):
-        if op not in OPERATIONS:
-            raise ValueError(f"Unknown operator: {op}")
-        return OPERATIONS[op](a, b)
+    if op not in OPERATIONS:
+        raise ValueError(f"Unknown operator: {op}")
+    return OPERATIONS[op](a, b)
 
 
-
-#result = calculate(4, "+", 2)
-#print(result)
-
+# result = calculate(4, "+", 2)
+# print(result)
 
 
 # Interactive code:
+
 
 def main():
     print("CLI Calculator - type 'quit' to exit")
@@ -60,7 +59,7 @@ def main():
             print("Goodbye!")
             break
 
-# adding history functionality
+        # adding history functionality
         if len(parts) == 1 and parts[0].lower() == "calculatorhistory":
             try:
                 with open("calculatorhistory.txt") as f:
@@ -70,11 +69,13 @@ def main():
                 else:
                     print("No history exists yet. Calculate something to start!")
             except FileNotFoundError:
-                print ("No history exists yet. Calculate something to start!")
+                print("No history exists yet. Calculate something to start!")
             continue
 
         if len(parts) != 3:
-            print("Formatting error - please use the format: <number> <operator> <number> (e.g. 4 + 2)")
+            print(
+                "Formatting error - please use the format: <number> <operator> <number> (e.g. 4 + 2)"
+            )
             continue
 
         a_str, op, b_str = parts
@@ -94,14 +95,15 @@ def main():
         except ValueError as e:
             print(f"Error: {e}")
 
-# Saving history to a file
+        # Saving history to a file
         timestamp = datetime.now().strftime("%Y-%m-%d-%H:%M:%S")
 
         with open("calculatorhistory.txt", "a") as f:
             f.write(f"[{timestamp}] {a} {op} {b} = {result}\n")
 
+
 # "a" is append, adds without erasing previous entries
-#\n is a new line, to make sure history is added cleanly
+# \n is a new line, to make sure history is added cleanly
 
 
 if __name__ == "__main__":
