@@ -1,0 +1,75 @@
+# =========================
+# Secrets & credentials
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+id_rsa
+id_ed25519
+id_ecdsa
+*.keystore
+credentials.json
+secrets.json
+*.crt
+*.cer
+
+# =========================
+# Dependencies & virtual environments
+# =========================
+node_modules/
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+.eggs/
+*.egg-info/
+
+# =========================
+# Build / dist / logs
+# =========================
+dist/
+build/
+*.log
+*.log.*
+logs/
+*.out
+*.err
+
+# =========================
+# IDE / editor
+# =========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Other common ignores
+# =========================
+*.tmp
+*.temp
+*.bak
+*.backup
+coverage/
+.cache/
